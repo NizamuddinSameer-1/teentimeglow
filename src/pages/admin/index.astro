@@ -10,7 +10,9 @@ export const prerender = false;
 let adminClient = supabase;
 try {
   adminClient = getAdminClient();
-} catch {}
+} catch {
+  console.error('Admin database client unavailable. Check SUPABASE_SERVICE_ROLE_KEY.');
+}
 
 // Fetch live database counts & items
 const [
@@ -834,6 +836,12 @@ const currentSettings = settingsData?.value || {
         <h2 id="articleFormHeading" style="font-size: 1.4rem; font-weight: 800; margin-top: 0; margin-bottom: 6px;">Create New Magazine Lookbook / Story</h2>
         <p style="font-size: 0.9rem; color: #6B7280; margin-bottom: 24px;">Write your story using the visual editor below. You can style text and insert photos with 1 click.</p>
 
+        {adminClient === supabase && (
+          <p role="alert" style="color: #991b1b; font-weight: 700;">
+            Admin database access is unavailable. Publishing, drafts and uploads require a server
+            connection. Check SUPABASE_SERVICE_ROLE_KEY in Vercel Production and redeploy.
+          </p>
+        )}
         <form id="postForm" onsubmit="handleSavePost(event)">
           <input type="hidden" id="editPostId" value="" />
 
@@ -853,7 +861,7 @@ const currentSettings = settingsData?.value || {
             </div>
             <div class="form-group">
               <label class="form-label">Publication Status *</label>
-              <select id="postIsPublished" class="form-select">
+              <select id="postIsPublished" class="form-select" onchange="updatePostButton()">
                 <option value="true">🟢 Publish Live (Visible on site)</option>
                 <option value="false">🟡 Save as Draft (Work in progress)</option>
               </select>
@@ -864,7 +872,7 @@ const currentSettings = settingsData?.value || {
           <div class="form-group">
             <label class="form-label">Cover Photo * (Upload from phone or computer)</label>
             <div class="photo-upload-box" onclick="document.getElementById('postCoverFile').click()">
-              <div id="coverUploadText" style="font-weight: 700; color: #4B5563;">📸 Tap to Choose Cover Photo from Device</div>
+              <div id="coverUploadText" role="status" style="font-weight: 700; color: #4B5563;">📸 Tap to Choose Cover Photo from Device</div>
               <input type="file" id="postCoverFile" accept="image/*" style="display: none;" onchange="handleCoverUpload(event)" />
               <img id="postCoverPreview" src="/assets/feature-skincare.jpg" class="photo-preview-thumb" style="display: block;" />
               <input type="hidden" id="postCoverUrl" value="/assets/feature-skincare.jpg" />
@@ -883,6 +891,7 @@ const currentSettings = settingsData?.value || {
           </div>
 
           <div style="display: flex; gap: 12px; align-items: center; margin-top: 24px; flex-wrap: wrap;">
+            <div id="postSaveError" role="alert" style="flex-basis: 100%; color: #991b1b; overflow-wrap: anywhere;" hidden></div>
             <button type="submit" id="btnSavePost" class="btn-submit-action">
               <span>✨ Publish Story Live</span>
             </button>
@@ -1399,10 +1408,20 @@ const currentSettings = settingsData?.value || {
       return { success: false, error: text || `Server error (${res.status})` };
     }
 
+    // A login page or an empty 200 response does not confirm a write.
+    async function confirmedWrite(res) {
+      if (res.status === 401) throw new Error('Session expired. Sign in in another tab, then retry here.');
+      if (res.status === 413) throw new Error('Request too large. Use smaller images and try again.');
+      const data = await res.json().catch(() => null);
+      if (!res.ok || data?.success !== true) {
+        throw new Error(data?.error || `Server did not confirm the request (HTTP ${res.status}).`);
+      }
+      return data;
+    }
+
     // Direct Photo Upload Helper
     async function uploadPhotoFile(file, previewImgId, hiddenUrlInputId, statusDivId) {
       const statusDiv = document.getElementById(statusDivId);
-      const originalText = statusDiv ? statusDiv.textContent : '';
       if (statusDiv) statusDiv.textContent = 'Uploading photo... ⏳';
 
       try {
@@ -1413,31 +1432,47 @@ const currentSettings = settingsData?.value || {
           method: 'POST',
           body: formData
         });
-        const data = await parseApiResponse(res);
-
-        if (data.success && data.url) {
-          const previewImg = document.getElementById(previewImgId);
-          const hiddenInput = document.getElementById(hiddenUrlInputId);
-          if (previewImg) {
-            previewImg.src = data.url;
-            previewImg.style.display = 'block';
-          }
-          if (hiddenInput) hiddenInput.value = data.url;
-          if (statusDiv) statusDiv.textContent = '✓ Photo Ready!';
-          showToast('📸 Photo uploaded!');
-        } else {
-          alert('Upload failed: ' + (data.error || 'Unknown error'));
-          if (statusDiv) statusDiv.textContent = originalText;
+        const data = await confirmedWrite(res);
+        if (!data.url) throw new Error('Server returned no image URL.');
+        const previewImg = document.getElementById(previewImgId);
+        const hiddenInput = document.getElementById(hiddenUrlInputId);
+        if (previewImg) {
+          previewImg.src = data.url;
+          previewImg.style.display = 'block';
         }
+        if (hiddenInput) hiddenInput.value = data.url;
+        if (statusDiv) statusDiv.textContent = data.url.startsWith('data:')
+          ? 'Storage unavailable. This photo will be embedded when you save.'
+          : '✓ Photo Ready!';
+        showToast('📸 Photo ready!');
+        return true;
       } catch (err) {
-        alert('Upload error: ' + err.message);
-        if (statusDiv) statusDiv.textContent = originalText;
+        const message = 'Upload failed. ' + err.message + ' Tap to retry.';
+        if (statusDiv) statusDiv.textContent = message;
+        else showToast(message);
+        return false;
       }
     }
 
-    function handleCoverUpload(e) {
-      const file = e.target.files?.[0];
-      if (file) uploadPhotoFile(file, 'postCoverPreview', 'postCoverUrl', 'coverUploadText');
+    let coverState = 'ready';
+    async function handleCoverUpload(e) {
+      const input = e.target;
+      const file = input.files?.[0];
+      if (!file) return;
+      input.value = '';
+      input.disabled = true;
+      document.getElementById('postSaveError').hidden = true;
+      coverState = 'uploading';
+      const ok = await uploadPhotoFile(file, 'postCoverPreview', 'postCoverUrl', 'coverUploadText');
+      coverState = ok ? 'ready' : 'failed';
+      input.disabled = false;
+    }
+
+    function updatePostButton() {
+      const btn = document.getElementById('btnSavePost');
+      const draft = document.getElementById('postIsPublished').value === 'false';
+      const editing = document.getElementById('editPostId').value;
+      if (!btn.disabled) btn.textContent = draft ? '💾 Save Draft' : editing ? '💾 Save Changes' : '✨ Publish Story Live';
     }
 
     function handleWallpaperUpload(e) {
@@ -1453,19 +1488,31 @@ const currentSettings = settingsData?.value || {
     // Save or Edit Article
     async function handleSavePost(e) {
       e.preventDefault();
+      const submitBtn = document.getElementById('btnSavePost');
+      if (submitBtn.disabled) return;
+      const errorBox = document.getElementById('postSaveError');
+      errorBox.hidden = true;
+      const is_published = document.getElementById('postIsPublished').value === 'true';
+      if (coverState === 'uploading' || (coverState === 'failed' && is_published)) {
+        errorBox.textContent = coverState === 'uploading'
+          ? 'Wait for the cover upload to finish before saving.'
+          : 'Retry the cover upload before publishing, or save a draft with the previous cover.';
+        errorBox.hidden = false;
+        return;
+      }
       const editId = document.getElementById('editPostId').value;
       const title = document.getElementById('postTitle').value;
       const category = document.getElementById('postCategory').value;
       const cover_image_url = document.getElementById('postCoverUrl').value;
       const excerpt = document.getElementById('postExcerpt').value;
-      const content_html = window.getRichEditorContent ? window.getRichEditorContent() : '';
-      const is_published = document.getElementById('postIsPublished').value === 'true';
-
-      const submitBtn = document.getElementById('btnSavePost');
+      const coverInput = document.getElementById('postCoverFile');
+      coverInput.disabled = true;
       submitBtn.disabled = true;
       submitBtn.textContent = 'Saving... ⏳';
 
       try {
+        if (!window.getRichEditorContent) throw new Error('Editor unavailable. Copy your text before refreshing.');
+        const content_html = window.getRichEditorContent();
         const isEdit = Boolean(editId);
         const url = '/api/admin/posts';
         const method = isEdit ? 'PUT' : 'POST';
@@ -1478,24 +1525,34 @@ const currentSettings = settingsData?.value || {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload)
         });
-        const data = await parseApiResponse(res);
-
-        if (data.success) {
-          showToast(isEdit ? '✨ Lookbook updated!' : (is_published ? '✨ Story published live!' : '🟡 Story saved as draft!'));
-          setTimeout(() => window.location.reload(), 1200);
-        } else {
-          alert('Error: ' + data.error);
-          submitBtn.disabled = false;
-          submitBtn.textContent = isEdit ? '💾 Save Changes' : '✨ Publish Story Live';
+        const data = await confirmedWrite(res);
+        if (!data.post?.id || data.post.is_published !== is_published) {
+          throw new Error('Check the article list in another tab before retrying.');
         }
+        showToast(!is_published ? '🟡 Story saved as draft!' : isEdit ? '✨ Lookbook updated!' : '✨ Story published live!');
+        setTimeout(() => window.location.reload(), 1200);
       } catch (err) {
-        alert('Error: ' + err.message);
+        errorBox.textContent = 'Save not confirmed. ' + err.message;
+        errorBox.hidden = false;
+        coverInput.disabled = false;
         submitBtn.disabled = false;
-        submitBtn.textContent = isEdit ? '💾 Save Changes' : '✨ Publish Story Live';
+        updatePostButton();
       }
     }
 
+    function resetPostFeedback() {
+      if (coverState === 'uploading' || document.getElementById('btnSavePost').disabled) {
+        showToast('Wait for the current request to finish.');
+        return false;
+      }
+      coverState = 'ready';
+      document.getElementById('coverUploadText').textContent = '📸 Tap to Choose Cover Photo from Device';
+      document.getElementById('postSaveError').hidden = true;
+      return true;
+    }
+
     function editPost(post) {
+      if (!resetPostFeedback()) return;
       document.getElementById('editPostId').value = post.id;
       document.getElementById('postTitle').value = post.title;
       document.getElementById('postCategory').value = post.category;
@@ -1510,13 +1567,16 @@ const currentSettings = settingsData?.value || {
       if (window.setRichEditorContent) window.setRichEditorContent(post.content_html);
 
       document.getElementById('articleFormHeading').textContent = 'Edit Magazine Lookbook';
-      const btn = document.getElementById('btnSavePost');
-      btn.textContent = '💾 Save Changes';
+      updatePostButton();
       document.getElementById('btnCancelPostEdit').style.display = 'inline-block';
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function cancelPostEdit() {
+      if (!resetPostFeedback()) return;
+      const cover = document.getElementById('postCoverUrl');
+      cover.value = '/assets/feature-skincare.jpg';
+      document.getElementById('postCoverPreview').src = cover.value;
       document.getElementById('editPostId').value = '';
       document.getElementById('postTitle').value = '';
       document.getElementById('postExcerpt').value = '';
