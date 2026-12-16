@@ -31,7 +31,7 @@ const { stats = [] } = Astro.props;
               data-target={item.target}
               data-suffix={item.suffix || ''}
               data-decimals={item.decimals || '0'}
-            >0</div>
+            >{item.target}{item.suffix || ''}</div>
             <div class="stat-label">{item.label}</div>
           </div>
         ))}

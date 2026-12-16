@@ -123,7 +123,8 @@ export async function getCommunityCreations(): Promise<CommunityCreation[]> {
     if (error || !data || data.length === 0) {
       return fallbackCommunity;
     }
-    return data as CommunityCreation[];
+    // Hide seed/test submissions from the public homepage (SEO audit 2026-12-16).
+    return (data as CommunityCreation[]).filter((c: any) => !/test/i.test(String(c.author_name || '')));
   } catch (err) {
     console.warn('Supabase fetch community error, using fallback:', err);
     return fallbackCommunity;

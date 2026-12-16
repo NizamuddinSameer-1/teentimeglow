@@ -2,7 +2,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getPostBySlug, getPosts } from '@/lib/api';
 import { sanitizeArticleHtml } from '@/lib/sanitize';
-import { SITE_URL, LOGO_URL, AUTHOR, absoluteUrl, categoryByDbValue } from '@/config/seo';
+import { SITE_URL, LOGO_URL, AUTHOR, absoluteUrl, categoryByDbValue, ARTICLE_SEO } from '@/config/seo';
 import type { Post } from '@/types/database';
 
 export const prerender = false;
@@ -89,13 +89,14 @@ const wordCount = (post.content_html || '')
   .split(/\s+/)
   .filter(Boolean).length;
 
+const seoOverride = ARTICLE_SEO[post.slug];
 const coverImage = absoluteUrl(post.cover_image_url || '/assets/hero-glow-creator.jpg');
 
 const articleSchema = {
   '@type': 'BlogPosting',
   '@id': `${postUrl}#article`,
-  headline: post.title,
-  description: post.excerpt,
+  headline: seoOverride?.title || post.title,
+  description: seoOverride?.description || post.excerpt,
   image: {
     '@type': 'ImageObject',
     url: coverImage,
@@ -199,7 +200,9 @@ const faqsBySlug: Record<string, { q: string; a: string }[]> = {
   ]
 };
 
-const activeFaqs = faqsBySlug[post.slug];
+const displayTitle = seoOverride?.title || post.title;
+const displayDescription = seoOverride?.description || post.excerpt;
+const activeFaqs = [...(faqsBySlug[post.slug] || []), ...(seoOverride?.faqs || [])];
 const faqSchema = activeFaqs && activeFaqs.length > 0 ? {
   '@type': 'FAQPage',
   '@id': `${postUrl}#faq`,
@@ -226,8 +229,10 @@ const breadcrumbSchema = {
 ---
 
 <BaseLayout
-  title={`${post.title} | TeenTimeGlow`}
-  description={post.excerpt}
+  title={`${displayTitle} | TeenTimeGlow`}
+  description={displayDescription}
+  publishedTime={post.created_at}
+  modifiedTime={post.updated_at || post.created_at}
   ogImage={coverImage}
   ogType="article"
   schema={[articleSchema, breadcrumbSchema, ...(howToSchema ? [howToSchema] : []), ...(faqSchema ? [faqSchema] : [])]}
@@ -268,7 +273,7 @@ const breadcrumbSchema = {
           </span>
         </div>
 
-        <h1 class="article-hero-title">{post.title}</h1>
+        <h1 class="article-hero-title">{displayTitle}</h1>
         <p class="article-lead-excerpt">{post.excerpt}</p>
 
         <!-- Author Byline Bar -->
@@ -339,6 +344,18 @@ const breadcrumbSchema = {
         <!-- Article Rich HTML Body -->
         <div class="article-rich-body">
           <div class="rich-html-content" set:html={articleHtml} />
+          {activeFaqs.length > 0 && (
+            <section class="article-faq">
+              <h2>Frequently Asked Questions</h2>
+              {activeFaqs.map((item) => (<><h3>{item.q}</h3><p>{item.a}</p></>))}
+            </section>
+          )}
+          {seoOverride?.links?.length > 0 && (
+            <nav class="article-internal-links">
+              <h2>Keep Exploring</h2>
+              <ul>{seoOverride.links.map((l) => (<li><a href={l.href}>{l.label}</a></li>))}</ul>
+            </nav>
+          )}
 
           {post.category === 'skincare' && (
             <div class="scientific-references-box">
