@@ -76,6 +76,15 @@ const {
         ✕ Clear
       </button>
     </div>
+
+    <div class="toolbar-divider"></div>
+
+    <!-- Group 5: Visual / HTML source toggle -->
+    <div class="toolbar-group">
+      <button type="button" class="toolbar-btn" id="htmlModeToggle" onclick="toggleHtmlMode()" title="Switch between visual editor and raw HTML source">
+        &lt;/&gt; HTML
+      </button>
+    </div>
   </div>
 
   <!-- Contenteditable Visual Canvas -->
@@ -86,6 +95,15 @@ const {
     data-placeholder={placeholder}
     set:html={initialContent}
   ></div>
+
+  <!-- Raw HTML source (shown in HTML mode) -->
+  <textarea
+    id="htmlSourceEditor"
+    class="html-source-editor"
+    style="display: none;"
+    spellcheck="false"
+    placeholder="Paste or edit raw HTML here..."
+  ></textarea>
 
   <!-- Hidden input for form sync -->
   <input type="hidden" id="richEditorOutput" name="content_html" value={initialContent} />
@@ -474,6 +492,28 @@ const {
     filter: brightness(1.08);
     transform: translateY(-1px);
   }
+  .html-source-editor {
+    width: 100%;
+    min-height: 320px;
+    max-height: 550px;
+    overflow-y: auto;
+    padding: 20px;
+    border: none;
+    outline: none;
+    resize: vertical;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: #1F2937;
+    background: #FDFCF9;
+    box-sizing: border-box;
+  }
+
+  .toolbar-btn.html-mode-active {
+    background: #1F2937;
+    border-color: #1F2937;
+    color: #FFFFFF;
+  }
 </style>
 
 <script is:inline>
@@ -528,17 +568,51 @@ const {
     });
     canvas.addEventListener('blur', syncOutput);
 
+    const htmlEditor = document.getElementById('htmlSourceEditor');
+    window.richEditorHtmlMode = false;
+
     function syncOutput() {
-      if (output) output.value = canvas.innerHTML;
+      if (!output) return;
+      output.value = window.richEditorHtmlMode && htmlEditor ? htmlEditor.value : canvas.innerHTML;
     }
+
+    if (htmlEditor) {
+      htmlEditor.addEventListener('input', syncOutput);
+      htmlEditor.addEventListener('blur', syncOutput);
+    }
+
+    // Visual <-> HTML source toggle. In HTML mode the textarea is the
+    // source of truth, so Save persists exactly the HTML typed/pasted.
+    window.toggleHtmlMode = function() {
+      if (!htmlEditor) return;
+      const btn = document.getElementById('htmlModeToggle');
+      if (!window.richEditorHtmlMode) {
+        htmlEditor.value = canvas.innerHTML;
+        canvas.style.display = 'none';
+        htmlEditor.style.display = 'block';
+        window.richEditorHtmlMode = true;
+        if (btn) { btn.classList.add('html-mode-active'); btn.innerHTML = '👁 Visual'; }
+        htmlEditor.focus();
+      } else {
+        canvas.innerHTML = htmlEditor.value;
+        htmlEditor.style.display = 'none';
+        canvas.style.display = '';
+        window.richEditorHtmlMode = false;
+        if (btn) { btn.classList.remove('html-mode-active'); btn.innerHTML = '&lt;/&gt; HTML'; }
+        canvas.focus();
+      }
+      syncOutput();
+    };
 
     // Expose helpers globally
     window.setRichEditorContent = function(html) {
       if (canvas) canvas.innerHTML = html || '';
+      if (htmlEditor) htmlEditor.value = html || '';
       if (output) output.value = html || '';
     };
 
     window.getRichEditorContent = function() {
+      if (window.richEditorHtmlMode && htmlEditor) return htmlEditor.value;
       return canvas ? canvas.innerHTML : '';
     };
 
