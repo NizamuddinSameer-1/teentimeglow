@@ -8,6 +8,7 @@ import QuotesSection from '@/components/QuotesSection.astro';
 import WallpapersSection from '@/components/WallpapersSection.astro';
 import QuizSection from '@/components/QuizSection.astro';
 import GallerySection from '@/components/GallerySection.astro';
+import AffiliateDisclosure from '@/components/AffiliateDisclosure.astro';
 
 import {
   getPosts,
@@ -59,6 +60,7 @@ const liveStats = [
       subtext={settings?.heroSubtext}
     />
     <StatsStrip stats={liveStats} />
+    <div style="max-width:1100px;margin:0 auto;padding:0 20px"><AffiliateDisclosure compact /></div>
     <EditsSection posts={posts} />
     <RankingsSection rankings={rankings} />
     <QuotesSection quotes={quotes} />

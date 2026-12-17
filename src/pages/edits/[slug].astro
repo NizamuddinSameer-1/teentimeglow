@@ -1,5 +1,6 @@
 ﻿---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import AffiliateDisclosure from '@/components/AffiliateDisclosure.astro';
 import { getPostBySlug, getPosts } from '@/lib/api';
 import { sanitizeArticleHtml } from '@/lib/sanitize';
 import { SITE_URL, LOGO_URL, AUTHOR, absoluteUrl, categoryByDbValue, ARTICLE_SEO } from '@/config/seo';
@@ -343,6 +344,7 @@ const breadcrumbSchema = {
 
         <!-- Article Rich HTML Body -->
         <div class="article-rich-body">
+          {/amazon\.|amzn\.to/i.test(articleHtml) && <AffiliateDisclosure />}
           <div class="rich-html-content" set:html={articleHtml} />
           {activeFaqs.length > 0 && (
             <section class="article-faq">

@@ -1,0 +1,38 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE_URL, absoluteUrl } from '@/config/seo';
+const pageUrl = absoluteUrl('/contact');
+const schema = [{ '@type': 'ContactPage', '@id': `${pageUrl}#contact`, url: pageUrl,
+  name: 'Contact TeenTimeGlow', isPartOf: { '@id': `${SITE_URL}/#website` } }];
+---
+<BaseLayout title="Contact | TeenTimeGlow"
+  description="Contact TeenTimeGlow for general questions, feedback, content corrections and privacy inquiries."
+  schema={schema}>
+  <main class="legal-page"><div class="legal-wrap">
+    <h1>Contact TeenTimeGlow</h1>
+    <p>We read every message. For the fastest reply, include the page URL
+    your message is about. Please do not send passwords or sensitive
+    personal information by email.</p>
+    <h2>Email</h2>
+    <p><a href="mailto:nsameer0876@gmail.com">nsameer0876@gmail.com</a></p>
+    <h2>What to write about</h2>
+    <ul>
+      <li><strong>General questions</strong> — about TeenTimeGlow and its guides.</li>
+      <li><strong>Website feedback</strong> — broken links, layout or accessibility issues.</li>
+      <li><strong>Content corrections</strong> — tell us the article and what is wrong; we correct in public and update the article date.</li>
+      <li><strong>Privacy inquiries</strong> — questions or deletion requests; see our <a href="/privacy">Privacy Policy</a>.</li>
+    </ul>
+    <p>Note: we cannot provide medical or dermatology advice. For skin
+    concerns, please consult a qualified professional.</p>
+  </div></main>
+</BaseLayout>
+
+<style>
+  .legal-page{padding-top:110px;padding-bottom:90px;background:#FAF7F2}
+  .legal-wrap{max-width:760px;margin:0 auto;padding:0 20px}
+  .legal-wrap h1{font-family:var(--font-editorial);font-size:clamp(2rem,4vw,3rem);margin-bottom:8px}
+  .legal-wrap h2{font-family:var(--font-editorial);font-size:1.4rem;margin:32px 0 10px}
+  .legal-wrap p,.legal-wrap li{color:var(--text-muted);line-height:1.75;font-size:1rem}
+  .legal-wrap ul{padding-left:22px}
+  .legal-updated{font-size:.85rem}
+</style>

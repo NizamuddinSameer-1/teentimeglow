@@ -33,7 +33,9 @@ export const GET: APIRoute = async () => {
     { loc: `${SITE_URL}/quotes`, lastmod: today, changefreq: 'daily', priority: '0.8' },
     { loc: `${SITE_URL}/quiz`, lastmod: today, changefreq: 'monthly', priority: '0.7' },
     { loc: `${SITE_URL}/gallery`, lastmod: today, changefreq: 'weekly', priority: '0.7' },
-    { loc: `${SITE_URL}/about`, lastmod: today, changefreq: 'yearly', priority: '0.6' }
+    { loc: `${SITE_URL}/about`, lastmod: today, changefreq: 'yearly', priority: '0.6' },
+    { loc: `${SITE_URL}/privacy`, lastmod: today, changefreq: 'yearly', priority: '0.5' },
+    { loc: `${SITE_URL}/contact`, lastmod: today, changefreq: 'yearly', priority: '0.5' }
   ];
 
   const categoryPages: SitemapEntry[] = CATEGORIES.map((c) => ({

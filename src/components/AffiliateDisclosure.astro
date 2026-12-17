@@ -1,0 +1,19 @@
+---
+// Reusable, conspicuous affiliate disclosure. Render BEFORE the first
+// affiliate recommendation. Not hidden, not tooltip/dropdown.
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+---
+<aside class:list={["affiliate-disclosure", { compact }]} role="note" aria-label="Affiliate disclosure">
+  <strong>Affiliate disclosure:</strong>
+  As an Amazon Associate I earn from qualifying purchases.
+  Some links on this page are affiliate links — if you buy through them,
+  TeenTimeGlow may earn a commission at no extra cost to you. Prices and
+  availability are set by Amazon and may change.
+</aside>
+<style>
+  .affiliate-disclosure{background:#FFF7ED;border:1px solid #FDBA74;border-radius:14px;
+    padding:14px 18px;font-size:.92rem;line-height:1.55;color:#7C2D12;margin:0 0 24px}
+  .affiliate-disclosure.compact{font-size:.85rem;padding:10px 14px}
+  @media(max-width:640px){.affiliate-disclosure{font-size:.9rem;padding:12px 14px}}
+</style>

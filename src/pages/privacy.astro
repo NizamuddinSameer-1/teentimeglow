@@ -1,0 +1,84 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE_URL, absoluteUrl } from '@/config/seo';
+const pageUrl = absoluteUrl('/privacy');
+const schema = [{ '@type': 'WebPage', '@id': `${pageUrl}#privacy`, url: pageUrl,
+  name: 'Privacy Policy — TeenTimeGlow', isPartOf: { '@id': `${SITE_URL}/#website` } }];
+---
+<BaseLayout title="Privacy Policy | TeenTimeGlow"
+  description="How TeenTimeGlow uses analytics, cookies, affiliate links and third-party services, and the choices you have."
+  schema={schema}>
+  <main class="legal-page"><div class="legal-wrap">
+    <h1>Privacy Policy</h1>
+    <p class="legal-updated">Last updated: December 18, 2026</p>
+    <p>TeenTimeGlow ("we") publishes fashion, beauty and lifestyle guides at
+    teentimeglow.me. This page explains what information is collected when you
+    visit, why, and the choices you have. We do not sell personal information.</p>
+
+    <h2>Information collected automatically</h2>
+    <p>Like most websites, our hosting provider (Vercel) processes standard
+    server logs (IP address, browser type, pages requested, timestamps) to
+    deliver and secure the site. We use Google Analytics 4 to understand how
+    visitors use the site (pages viewed, approximate location, device type).
+    Google Analytics uses cookies and similar identifiers; IP anonymization
+    is enabled in our configuration. You can block cookies in your browser
+    settings or use Google's Analytics opt-out browser add-on.</p>
+
+    <h2>Information you provide</h2>
+    <ul>
+      <li><strong>Newsletter / community submissions:</strong> if you submit an
+      email address or community content, it is stored in our database
+      (Supabase) so we can operate that feature and moderate submissions.</li>
+      <li><strong>Email:</strong> if you email us, we use your address only to reply.</li>
+    </ul>
+    <p>Please do not send sensitive personal information through website forms.</p>
+
+    <h2>Affiliate links</h2>
+    <p>Some links point to Amazon. As an Amazon Associate I earn from
+    qualifying purchases. When you click an affiliate link, Amazon may set
+    cookies to attribute a purchase. Amazon's own privacy notice governs
+    information Amazon collects; we do not receive your Amazon account,
+    payment or order details.</p>
+
+    <h2>Third-party services</h2>
+    <ul>
+      <li>Vercel — hosting and delivery.</li>
+      <li>Supabase — database for articles, community submissions and site data.</li>
+      <li>Google Analytics 4 — usage measurement.</li>
+      <li>Amazon Associates — affiliate link attribution.</li>
+      <li>Fonts and media CDNs may receive your IP address when assets load.</li>
+    </ul>
+
+    <h2>Children and teens</h2>
+    <p>TeenTimeGlow content is written for a general teen-and-older audience.
+    We do not knowingly collect personal information from children under 13,
+    and children under 13 should not submit forms or email us. If you are a
+    parent or guardian and believe a child has provided personal information,
+    contact us and we will delete it.</p>
+
+    <h2>Data retention</h2>
+    <p>Analytics data is retained according to our Google Analytics settings. Newsletter emails and community submissions are kept only while needed to operate those features, and are deleted on request. Server logs are retained by our hosting provider under its standard policies.</p>
+
+    <h2>Your choices</h2>
+    <p>You may block or delete cookies in your browser, opt out of Google
+    Analytics, and ask us to delete information you submitted. Depending on
+    where you live, you may have additional rights to access, correct or
+    delete personal information; contact us to make a request.</p>
+
+    <h2>Contact</h2>
+    <p>Privacy questions: <a href="mailto:nsameer0876@gmail.com">nsameer0876@gmail.com</a></p>
+
+    <h2>Changes</h2>
+    <p>We will update this page when our practices change and revise the date above.</p>
+  </div></main>
+</BaseLayout>
+
+<style>
+  .legal-page{padding-top:110px;padding-bottom:90px;background:#FAF7F2}
+  .legal-wrap{max-width:760px;margin:0 auto;padding:0 20px}
+  .legal-wrap h1{font-family:var(--font-editorial);font-size:clamp(2rem,4vw,3rem);margin-bottom:8px}
+  .legal-wrap h2{font-family:var(--font-editorial);font-size:1.4rem;margin:32px 0 10px}
+  .legal-wrap p,.legal-wrap li{color:var(--text-muted);line-height:1.75;font-size:1rem}
+  .legal-wrap ul{padding-left:22px}
+  .legal-updated{font-size:.85rem}
+</style>
