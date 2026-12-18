@@ -22,11 +22,7 @@ export const siteContent = {
     homePillText: 'Home',
     links: [
       { label: 'Magazine', href: '/edits' },
-      { label: 'Rankings', href: '/rankings' },
       { label: 'Quotes', href: '/quotes' },
-      { label: 'Wallpapers', href: '/wallpapers' },
-      { label: 'Glow Quiz', href: '/quiz' },
-      { label: 'Community', href: '/gallery' },
     ],
     searchPlaceholder: 'Search lookbooks, rankings, wallpapers...',
     savedCountDefault: 4,
@@ -41,7 +37,6 @@ export const siteContent = {
     exploreButtonText: 'Explore The Glow →',
     quizButtonText: 'Discover Your Vibe ✨',
     trustBadges: [
-      '✦ Free 4K Wallpaper Vault',
       '✦ Updated Every Saturday'
     ],
     tickerItems: [
@@ -49,7 +44,6 @@ export const siteContent = {
       'CATCH THE GLOW ✦',
       'FEEL THE VIBES ✦',
       'CURATED BY RINI ✦',
-      'FREE 4K WALLPAPERS ✦',
       'DAILY TEEN MINDSET ✦'
     ],
     floatingCards: {

@@ -1,56 +1,15 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Hero from '@/components/Hero.astro';
-import StatsStrip from '@/components/StatsStrip.astro';
 import EditsSection from '@/components/EditsSection.astro';
-import RankingsSection from '@/components/RankingsSection.astro';
 import QuotesSection from '@/components/QuotesSection.astro';
-import WallpapersSection from '@/components/WallpapersSection.astro';
-import QuizSection from '@/components/QuizSection.astro';
-import GallerySection from '@/components/GallerySection.astro';
 import AffiliateDisclosure from '@/components/AffiliateDisclosure.astro';
 
-import {
-  getPosts,
-  getRankings,
-  getQuotes,
-  getWallpapers,
-  getCommunityCreations,
-  getSiteSettings
-} from '@/lib/api';
+import { getPosts, getQuotes, getSiteSettings } from '@/lib/api';
 
 // Hydrate dynamically from Supabase (with instant seed fallback)
-const [posts, rankings, quotes, wallpapers, creations, settings] = await Promise.all([
-  getPosts(),
-  getRankings(),
-  getQuotes(),
-  getWallpapers(),
-  getCommunityCreations(),
-  getSiteSettings()
-]);
+const [posts, quotes, settings] = await Promise.all([getPosts(), getQuotes(), getSiteSettings()]);
 
-/**
- * Homepage counters.
- *
- * Every figure below is computed from live data at request time. Nothing is
- * hardcoded. The previous version displayed invented social proof — "14,850+
- * readers" and "99.4% glow satisfaction" were literals in the source, not
- * measurements — which is a trust problem on a site aimed at teenagers and a
- * deceptive-practices risk under Google's spam policies.
- *
- * If a counter reads low, that is the honest number and the fix is to earn it,
- * not to type a bigger one.
- */
-const totalDownloads = wallpapers.reduce((sum, w) => sum + (w.download_count || 0), 0);
-
-const liveStats = [
-  { target: String(posts.length), suffix: '', label: '✦ Guides Published' },
-  { target: String(wallpapers.length), suffix: '', label: '📱 Free Wallpapers' },
-  { target: String(totalDownloads), suffix: '', label: '⬇ Wallpaper Downloads' },
-  { target: String(creations.length), suffix: '', label: '💅 Community Creations' }
-  // A counter sitting at zero reads as a broken site rather than an empty one.
-  // Omitting it isn't a false claim — it just isn't displayed until it's true.
-].filter((stat) => Number(stat.target) > 0);
 ---
 <BaseLayout title="Teen Fashion, Beauty & Small-Space Guides | TeenTimeGlow" description="Teen fashion, glass-skin skincare, nail ideas and cozy small-bedroom guides you can copy on a budget. New edits weekly from TeenTimeGlow.">
   <main id="mainContent">
@@ -59,13 +18,8 @@ const liveStats = [
       headline={settings?.heroHeading}
       subtext={settings?.heroSubtext}
     />
-    <StatsStrip stats={liveStats} />
-    <div style="max-width:1100px;margin:0 auto;padding:0 20px"><AffiliateDisclosure compact /></div>
+        <div style="max-width:1100px;margin:0 auto;padding:0 20px"><AffiliateDisclosure compact /></div>
     <EditsSection posts={posts} />
-    <RankingsSection rankings={rankings} />
-    <QuotesSection quotes={quotes} />
-    <WallpapersSection wallpapers={wallpapers} />
-    <QuizSection />
-    <GallerySection creations={creations} />
-  </main>
+        <QuotesSection quotes={quotes} />
+              </main>
 </BaseLayout>
