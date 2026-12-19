@@ -203,7 +203,8 @@ const faqsBySlug: Record<string, { q: string; a: string }[]> = {
 
 const displayTitle = seoOverride?.title || post.title;
 const displayDescription = seoOverride?.description || post.excerpt;
-const activeFaqs = [...(faqsBySlug[post.slug] || []), ...(seoOverride?.faqs || [])];
+const bodyHasFaq = /frequently asked questions|<h2[^>]*>[^<]*questions/i.test(articleHtml);
+const activeFaqs = bodyHasFaq ? [] : [...(faqsBySlug[post.slug] || []), ...(seoOverride?.faqs || [])];
 const faqSchema = activeFaqs && activeFaqs.length > 0 ? {
   '@type': 'FAQPage',
   '@id': `${postUrl}#faq`,

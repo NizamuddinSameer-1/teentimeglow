@@ -8,7 +8,7 @@ const aboutSchema = {
   '@type': 'AboutPage',
   '@id': `${pageUrl}#about`,
   url: pageUrl,
-  name: 'About Rini & TeenTimeGlow',
+  name: 'About TeenTimeGlow',
   isPartOf: { '@id': `${SITE_URL}/#website` },
   mainEntity: { '@id': `${SITE_URL}/#person-rini` }
 };
@@ -24,8 +24,8 @@ const breadcrumbSchema = {
 
 const standards = [
   {
-    title: 'We test before we publish',
-    body: 'Every skincare routine is run for at least four weeks on real skin before it becomes a guide. If a step causes irritation, it gets cut — not softened in the copy.'
+    title: 'We research before we publish',
+    body: 'Every guide is researched from product labels, manufacturer guidance and published sources, then written to be simple and budget-friendly. We do not claim professional testing we have not done.'
   },
   {
     title: 'We name the limits',
@@ -43,8 +43,8 @@ const standards = [
 ---
 
 <BaseLayout
-  title="About Rini & TeenTimeGlow | Editorial Standards"
-  description="Meet Rini, the editor behind TeenTimeGlow, and read the editorial standards behind every skincare, fashion and decor guide we publish."
+  title="About TeenTimeGlow | Editorial Standards"
+  description="TeenTimeGlow is run by Sameer, an independent creator. Rini is the editorial pen name on our guides. Read how we research, earn and correct."
   schema={[aboutSchema, breadcrumbSchema]}
 >
   <main class="about-page">
@@ -58,32 +58,31 @@ const standards = [
 
     <section class="about-hero container">
       <div class="about-hero-text">
-        <span class="about-pill">✦ The person behind the glow</span>
-        <h1 class="about-title">Hi, I'm Rini.</h1>
+        <span class="about-pill">✦ Who runs TeenTimeGlow</span>
+        <h1 class="about-title">Hi, I'm Sameer.</h1>
         <p class="about-lede">
-          I write, test and edit everything on TeenTimeGlow — the skincare routines, the outfit formulas,
-          the room makeovers, and the wallpapers that end up on your lock screen.
+          TeenTimeGlow is run by Sameer, an independent creator who publishes practical guides on teen
+          fashion, beauty basics and small-space living. "Rini" is the editorial pen name used on our guides.
         </p>
         <p class="about-body">
-          TeenTimeGlow started as a moodboard I kept for myself: screenshots of routines that actually worked,
-          outfits built from clothes I already owned, and rooms that felt calm instead of expensive.
-          It turned into a magazine because the internet was full of aesthetic advice that looked beautiful
-          and explained nothing.
+          How we write: every guide is researched from product labels, manufacturer guidance and published
+          sources, then written to be simple and budget-friendly. We are not dermatologists or medical
+          professionals, and our skincare content is general information, not medical advice.
         </p>
         <p class="about-body">
-          So the rule here is simple. Every guide has to be specific enough to follow tonight, honest about
-          what it costs, and clear about what it can't do. No 14-step routines for a 15-year-old with a
-          school schedule. No "holy grail" product that's secretly an ad.
+          How we earn: some guides contain Amazon affiliate links. If you buy through them, we may earn a
+          small commission at no extra cost to you. We only link categories a guide genuinely recommends,
+          and we keep those links few.
         </p>
       </div>
       <div class="about-hero-card">
-        <img src="/assets/logo.jpg" alt="Rini, founder and editor of TeenTimeGlow" width="120" height="120" class="about-avatar" />
-        <p class="about-card-name">Rini</p>
-        <p class="about-card-role">Founder & Lifestyle Editor</p>
+        <img src="/assets/logo.jpg" alt="TeenTimeGlow logo" width="120" height="120" class="about-avatar" />
+        <p class="about-card-name">Sameer</p>
+        <p class="about-card-role">Independent creator & operator</p>
         <dl class="about-facts">
-          <div><dt>Writing since</dt><dd>2023</dd></div>
+          <div><dt>Pen name</dt><dd>Rini</dd></div>
           <div><dt>Focus</dt><dd>Skincare, styling, small-space decor</dd></div>
-          <div><dt>Based in</dt><dd>Online, publishing weekly</dd></div>
+          <div><dt>Contact</dt><dd>nsameer0876@gmail.com</dd></div>
         </dl>
         <a href="/edits" class="about-cta">Read the latest edits &rarr;</a>
       </div>
@@ -108,8 +107,8 @@ const standards = [
     <section class="about-contact container">
       <h2 class="about-section-title">Get in touch</h2>
       <p class="about-section-sub">
-        Corrections, collaborations, or a guide you want us to test — email
-        <a href="mailto:hello@teentimeglow.me">hello@teentimeglow.me</a>.
+        Corrections or collaborations — email
+        <a href="mailto:nsameer0876@gmail.com">nsameer0876@gmail.com</a>.
         We read everything and reply to corrections within two working days.
       </p>
       <div class="about-links">
@@ -117,7 +116,6 @@ const standards = [
           <a href={url} rel="me noopener" target="_blank" class="about-social">{url.replace('https://www.', '').replace(/\/$/, '')}</a>
         ))}
         <a href="/edits" class="about-social">/edits</a>
-        <a href="/wallpapers" class="about-social">/wallpapers</a>
       </div>
     </section>
   </main>

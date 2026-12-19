@@ -12,7 +12,7 @@ export const siteContent = {
     glowWord: 'glow.',
     fullTitle: 'TeenTimeGlow — Feel The Glow',
     tagline: 'feel the glow • curated teen aesthetic',
-    email: 'hello@teentimeglow.me',
+    email: 'nsameer0876@gmail.com',
     domain: 'https://www.teentimeglow.me',
     metaDescription: 'Feel the vibes with TeenTimeGlow. Curated teen fashion lookbooks, glass skincare routines, cozy bedroom aesthetics, daily quotes and cozy small-space guides by Rini.'
   },
