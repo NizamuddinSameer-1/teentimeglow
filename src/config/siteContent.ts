@@ -14,7 +14,7 @@ export const siteContent = {
     tagline: 'feel the glow • curated teen aesthetic',
     email: 'hello@teentimeglow.me',
     domain: 'https://www.teentimeglow.me',
-    metaDescription: 'Feel the vibes with TeenTimeGlow. Curated teen fashion lookbooks, glass skincare routines, cozy bedroom aesthetics, Prime Video rankings, daily quotes, and free 4K wallpapers by Rini.'
+    metaDescription: 'Feel the vibes with TeenTimeGlow. Curated teen fashion lookbooks, glass skincare routines, cozy bedroom aesthetics, daily quotes and cozy small-space guides by Rini.'
   },
 
   // Top Floating Navigation Bar
@@ -24,20 +24,20 @@ export const siteContent = {
       { label: 'Magazine', href: '/edits' },
       { label: 'Quotes', href: '/quotes' },
     ],
-    searchPlaceholder: 'Search lookbooks, rankings, wallpapers...',
+    searchPlaceholder: 'Search guides...',
     savedCountDefault: 4,
     quizCtaText: 'Take Quiz ✨'
   },
 
   // Hero Section
   hero: {
-    issueBadge: 'ISSUE #28 • GOLDEN HOUR EDITION',
-    mainHeadingHtml: 'Feel The Glow.<br />Daily Curated Inspo.',
-    subtext: 'Rini curates the freshest teen aesthetic lookbooks, dewy glass skincare routines, bingeable Prime Video rankings, and cozy study spaces.',
+    issueBadge: 'TEENTIMEGLOW GUIDES',
+    mainHeadingHtml: 'Feel The Glow.<br />Guides You Can Copy.',
+    subtext: 'Rini curates the freshest teen aesthetic lookbooks, dewy glass skincare routines, nail ideas, capsule wardrobes, and cozy study spaces.',
     exploreButtonText: 'Explore The Glow →',
     quizButtonText: 'Discover Your Vibe ✨',
     trustBadges: [
-      '✦ Updated Every Saturday'
+      '✦ Original guides'
     ],
     tickerItems: [
       'CATCH THE STYLE ✦',
@@ -48,7 +48,7 @@ export const siteContent = {
     ],
     floatingCards: {
       card1: { tag: '✨ Skincare Edit', title: 'Glass Skin Morning' },
-      card2: { tag: '📱 Free 4K Vault', title: 'Sunset Horizon Drop' }
+      card2: { tag: '✨ Nail Ideas', title: 'Minimal Nail Edit' }
     }
   },
 
@@ -124,7 +124,7 @@ export const siteContent = {
   footer: {
     logoText: 'teen time glow.',
     headline: 'Join The Glow Club',
-    description: 'Weekly curated lookbook drops, secret 4K wallpapers, and teen mindset letters by Rini directly in your inbox.',
+    description: 'New guides and teen mindset letters by Rini directly in your inbox.',
     mascotCaption: '“Sip, glow, and romanticize everyday moments.”',
     copyright: '© 2026 TeenTimeGlow (teentimeglow.me). Curated with love by Rini. All rights reserved.',
     socials: [

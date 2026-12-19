@@ -4,9 +4,44 @@
   "redirects": [
     {
       "source": "/(.*)",
-      "has": [{ "type": "host", "value": "teentimeglow.me" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "teentimeglow.me"
+        }
+      ],
       "destination": "https://www.teentimeglow.me/$1",
       "permanent": true
+    },
+    {
+      "source": "/wallpapers",
+      "destination": "/edits",
+      "permanent": false
+    },
+    {
+      "source": "/wallpapers/:path*",
+      "destination": "/edits",
+      "permanent": false
+    },
+    {
+      "source": "/rankings",
+      "destination": "/edits",
+      "permanent": false
+    },
+    {
+      "source": "/rankings/:path*",
+      "destination": "/edits",
+      "permanent": false
+    },
+    {
+      "source": "/quiz",
+      "destination": "/edits",
+      "permanent": false
+    },
+    {
+      "source": "/gallery",
+      "destination": "/edits",
+      "permanent": false
     }
   ],
   "headers": [

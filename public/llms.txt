@@ -1,6 +1,6 @@
 # TeenTimeGlow
 
-> TeenTimeGlow is a curated lifestyle publication for teenagers founded by Rini, featuring independent beauty research, Korean glass skin routines, budget fashion lookbooks, room aesthetic makeovers, Prime Video rankings, and daily mindset quotes.
+> TeenTimeGlow is a curated lifestyle publication for teenagers founded by Rini, featuring independent beauty research, Korean glass skin routines, budget fashion lookbooks, room aesthetic makeovers and daily mindset quotes.
 
 ## Core Guides & Editorial Edits
 
@@ -11,14 +11,9 @@
 
 ## Visual Inspiration & Digital Assets
 
-- [4K Aesthetic Wallpapers Vault](https://www.teentimeglow.me/wallpapers): Free downloadable 4K mobile and desktop aesthetic wallpapers featuring anime, soft pastel, matcha, and cozy study desk aesthetics.
 
-## Interactive Features & Daily Inspiration
 
-- [Glow Archetype Quiz](https://www.teentimeglow.me/quiz): Interactive personality engine to discover personal aesthetic styles and tailored skincare formulas.
 - [Daily Mindset & Quotes Engine](https://www.teentimeglow.me/quotes): Daily motivational quotes, confidence affirmations, and printable affirmation cards.
-- [Curated Leaderboard & Rankings](https://www.teentimeglow.me/rankings): Honest teen reviews and rank medals for Prime Video shows and addictive audiobooks.
-- [Community Showcase Gallery](https://www.teentimeglow.me/gallery): Moderated showcase of teen room decor, digital art sketches, and nail art submissions.
 
 ## About & Editorial Standards
 

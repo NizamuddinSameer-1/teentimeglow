@@ -31,7 +31,7 @@ interface Props {
 
 const {
   title = "TeenTimeGlow — Feel The Glow | Curated Fashion, Beauty & Lifestyle by Rini",
-  description = "Feel the vibes with TeenTimeGlow. Curated teen fashion lookbooks, glass skincare routines, cozy bedroom aesthetics, Prime Video rankings, daily quotes, and free 4K wallpapers by Rini.",
+  description = "Feel the vibes with TeenTimeGlow. Curated teen fashion lookbooks, glass skincare routines, cozy bedroom aesthetics, daily quotes and cozy small-space guides by Rini.",
   ogImage = DEFAULT_OG_IMAGE,
   noindex = false,
   ogType = 'website',
@@ -58,7 +58,7 @@ const baseGraph = [
     url: `${SITE_URL}/`,
     name: SITE_NAME,
     description:
-      'Curated teen fashion lookbooks, glass skincare routines, Prime Video rankings, daily mindset quotes, and free 4K wallpapers by Rini.',
+      'Curated teen fashion lookbooks, glass skincare routines, daily mindset quotes and cozy small-space guides by Rini.',
     publisher: { '@id': orgId },
     inLanguage: 'en'
     // NOTE: the previous SearchAction pointed at /edits?q= which does not
@@ -161,14 +161,14 @@ const graph = [...baseGraph, ...schema];
     prefetch: [
       {
         source: "list",
-        urls: ["/edits", "/wallpapers", "/quotes", "/quiz", "/rankings", "/about"],
+        urls: ["/edits", "/quotes", "/about", "/privacy", "/contact"],
         eagerness: "moderate"
       }
     ],
     prerender: [
       {
         source: "list",
-        urls: ["/edits", "/wallpapers"],
+        urls: ["/edits"],
         eagerness: "conservative"
       }
     ]

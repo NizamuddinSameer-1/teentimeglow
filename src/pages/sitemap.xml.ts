@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
-import { getPosts, getWallpapers, getQuotes } from '@/lib/api';
-import { buildWallpaperSlugMap, buildQuoteSlugMap } from '@/lib/slugs';
+import { getPosts, getQuotes } from '@/lib/api';
+import { buildQuoteSlugMap } from '@/lib/slugs';
 import { SITE_URL, CATEGORIES } from '@/config/seo';
 
 export const prerender = false;
@@ -23,16 +23,12 @@ interface SitemapEntry {
  */
 export const GET: APIRoute = async () => {
   const today = new Date().toISOString().split('T')[0];
-  const [posts, wallpapers, quotes] = await Promise.all([getPosts(), getWallpapers(), getQuotes()]);
+  const [posts, quotes] = await Promise.all([getPosts(), getQuotes()]);
 
   const staticPages: SitemapEntry[] = [
     { loc: `${SITE_URL}/`, lastmod: today, changefreq: 'daily', priority: '1.0' },
     { loc: `${SITE_URL}/edits`, lastmod: today, changefreq: 'daily', priority: '0.9' },
-    { loc: `${SITE_URL}/wallpapers`, lastmod: today, changefreq: 'weekly', priority: '0.9' },
-    { loc: `${SITE_URL}/rankings`, lastmod: today, changefreq: 'weekly', priority: '0.8' },
     { loc: `${SITE_URL}/quotes`, lastmod: today, changefreq: 'daily', priority: '0.8' },
-    { loc: `${SITE_URL}/quiz`, lastmod: today, changefreq: 'monthly', priority: '0.7' },
-    { loc: `${SITE_URL}/gallery`, lastmod: today, changefreq: 'weekly', priority: '0.7' },
     { loc: `${SITE_URL}/about`, lastmod: today, changefreq: 'yearly', priority: '0.6' },
     { loc: `${SITE_URL}/privacy`, lastmod: today, changefreq: 'yearly', priority: '0.5' },
     { loc: `${SITE_URL}/contact`, lastmod: today, changefreq: 'yearly', priority: '0.5' }
@@ -52,15 +48,6 @@ export const GET: APIRoute = async () => {
     priority: '0.8'
   }));
 
-  // Individual wallpaper pages — the highest-volume keyword surface on the site.
-  const wallpaperSlugs = buildWallpaperSlugMap(wallpapers);
-  const wallpaperPages: SitemapEntry[] = wallpapers.map((w) => ({
-    loc: `${SITE_URL}/wallpapers/${wallpaperSlugs.get(w.id)}`,
-    lastmod: (w.created_at || new Date().toISOString()).split('T')[0],
-    changefreq: 'monthly' as const,
-    priority: '0.75'
-  }));
-
   const quoteSlugs = buildQuoteSlugMap(quotes);
   const quotePages: SitemapEntry[] = quotes.map((q) => ({
     loc: `${SITE_URL}/quotes/${quoteSlugs.get(q.id)}`,
@@ -71,7 +58,7 @@ export const GET: APIRoute = async () => {
 
   // De-duplicate by loc in case a post slug ever collides with a static route.
   const seen = new Set<string>();
-  const all = [...staticPages, ...categoryPages, ...articlePages, ...wallpaperPages, ...quotePages].filter((u) => {
+  const all = [...staticPages, ...categoryPages, ...articlePages, ...quotePages].filter((u) => {
     if (seen.has(u.loc)) return false;
     seen.add(u.loc);
     return true;
